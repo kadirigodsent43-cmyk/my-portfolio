@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kadiri Godsent — QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #07112A;
+    --navy-mid: #0F1F45;
+    --accent: #00C896;
+    --accent-dim: #00C89622;
+    --white: #FAFAF8;
+    --off: #F2F1EE;
+    --muted: #8A8A85;
+    --border: #E3E2DE;
+    --text: #1A1A18;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--navy-mid); transform: translateY(-1px); color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+  }
+  .hero-left {
+    background: var(--navy);
+    padding: clamp(3rem, 7vw, 7rem) clamp(2rem, 5vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,200,150,0.12);
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+    display: block;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em { color: var(--accent); font-style: italic; }
+  .hero-role {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 420px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,200,150,0.3); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+  .hero-right {
+    padding: clamp(3rem, 7vw, 7rem) clamp(2rem, 5vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--off);
+  }
+  .stats-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 2rem; }
+  .stat-box {
+    background: var(--white);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .stat-box:hover { background: var(--accent-dim); }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.03em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+
+
+
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .contact-list li { display: flex; align-items: center; gap: 0.75rem; }
+  .contact-list a {
+    color: var(--navy);
+    font-size: 0.88rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .contact-list a:hover { color: var(--accent); }
+  .c-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* SECTIONS */
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 5rem); }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.7; }
+
+  /* SKILLS */
+  .skills-section { background: var(--navy); }
+  .skills-section .section-title { color: var(--white); }
+  .skills-section .section-sub { color: rgba(255,255,255,0.5); }
+  .skills-section .section-tag { color: var(--accent); }
+  .skills-section .section-tag::before { background: var(--accent); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-card:hover { border-color: rgba(0,200,150,0.3); background: rgba(0,200,150,0.04); }
+  .skill-card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--accent-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(0,200,150,0.2);
+  }
+  .skill-card h3 { font-size: 0.92rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.65);
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* PROJECTS */
+  .projects-section { background: var(--white); }
+  .projects-list { display: flex; flex-direction: column; gap: 2px; margin-top: 3rem; }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem 2rem;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: all 0.2s;
+    margin-bottom: 1.25rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .project-card:hover { border-color: var(--accent); background: #FAFFFE; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,200,150,0.08); }
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding-top: 4px;
+    min-width: 28px;
+  }
+  .project-body {}
+  .project-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .project-date {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .project-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .badge-api { background: #EEF2FF; color: #4338CA; }
+  .badge-mobile { background: #FFF7ED; color: #C2410C; }
+  .badge-web { background: #F0FDF4; color: #166534; }
+  .badge-collab { background: #F5F3FF; color: #6D28D9; }
+  .project-title { font-family: var(--serif); font-size: 1.35rem; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.2; }
+  .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+  .project-metrics { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .p-metric { display: flex; align-items: baseline; gap: 4px; }
+  .p-metric-num { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); font-weight: 400; }
+  .p-metric-label { font-size: 0.72rem; color: var(--muted); }
+  .project-arrow {
+    font-size: 1.2rem;
+    color: var(--border);
+    padding-top: 4px;
+    transition: color 0.2s;
+  }
+  .project-card:hover .project-arrow { color: var(--accent); }
+
+  /* FINDINGS */
+  .findings-section { background: var(--off); }
+  .findings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 3rem; }
+  .finding-box {
+    background: var(--white);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .finding-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .finding-box.critical::before { background: #EF4444; }
+  .finding-box.major::before { background: #F97316; }
+  .finding-box.security::before { background: #8B5CF6; }
+  .finding-box.covered::before { background: var(--accent); }
+  .finding-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .finding-box.critical .finding-label { color: #EF4444; }
+  .finding-box.major .finding-label { color: #F97316; }
+  .finding-box.security .finding-label { color: #8B5CF6; }
+  .finding-box.covered .finding-label { color: var(--accent); }
+  .finding-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--navy);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+  }
+  .finding-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .testimonial-card {
+    background: var(--off);
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .testimonial-card:hover { border-color: var(--accent); }
+  .quote-mark {
+    font-family: var(--serif);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .testimonial-text {
+    font-size: 0.92rem;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .author-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+  .author-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* SERVICES */
+  .services-section { background: var(--off); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .service-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .service-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .service-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+  .service-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .service-list { list-style: none; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 4px; }
+  .service-list li { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .service-list li::before { content: '✓'; color: var(--accent); font-weight: 700; font-size: 0.75rem; }
+
+
+
+  /* CONTACT */
+  .contact-section { background: var(--navy); }
+  .contact-section .section-title { color: var(--white); }
+  .contact-section .section-sub { color: rgba(255,255,255,0.55); }
+  .contact-section .section-tag { color: var(--accent); }
+  .contact-section .section-tag::before { background: var(--accent); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(0,200,150,0.12);
+    border: 1px solid rgba(0,200,150,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-bottom: 2px; }
+  .contact-value { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+  .contact-value a { color: var(--accent); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    background: #030A18;
+    padding: 2rem clamp(1.5rem,5vw,5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
+
+  /* RESPONSIVE */
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .project-card { grid-template-columns: auto 1fr; }
+    .project-arrow { display: none; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* PROCESS TIMELINE */
+  .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; margin-top: 3rem; position: relative; }
+  .process-step {
+    padding: 1.5rem;
+    border-left: 1px solid var(--border);
+    position: relative;
+  }
+  .process-step:first-child { border-left: none; }
+  .step-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .step-title { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+  .step-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+  /* TOOLS ROW */
+  .tools-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
+  .tool-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    color: var(--navy);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .tool-pill:hover { border-color: var(--accent); background: var(--accent-dim); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Kadiri Godsent</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Work Together</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">QA Engineer</div>
+    <h1 class="hero-name">Kadiri<br><em>Godsent</em></h1>
+    <p class="hero-role">Manual & API Testing Specialist · Lagos, Nigeria</p>
+    <p class="hero-desc">I catch bugs before your users do. Delivering end-to-end quality assurance across web, mobile, and REST APIs — with clear documentation that helps dev teams move fast.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <p class="stats-label">Impact at a glance</p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">369<span>+</span></div>
+        <div class="stat-desc">Test cases designed & executed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">77<span>+</span></div>
+        <div class="stat-desc">Bugs found & documented</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-desc">Platforms tested simultaneously</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-desc">Critical security vulnerabilities caught</div>
+      </div>
+    </div>
+
+    <ul class="contact-list">
+      <li>
+        <div class="c-icon">✉</div>
+        <a href="mailto:Kadirigodsent43@gmail.com">Kadirigodsent43@gmail.com</a>
+      </li>
+      <li>
+        <div class="c-icon">in</div>
+        <a href="https://www.linkedin.com/in/kadirigodsent0534" target="_blank">linkedin.com/in/kadirigodsent0534</a>
+      </li>
+      <li>
+        <div class="c-icon">&lt;/&gt;</div>
+        <a href="https://github.com/kadirigodsent43-cmyk" target="_blank">github.com/kadirigodsent43-cmyk</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section">
+  <div class="section-inner">
+    <div class="section-tag">Expertise</div>
+    <h2 class="section-title">What I bring to your team</h2>
+    <p class="section-sub">A full-spectrum QA toolkit — from requirements analysis and test strategy to hands-on execution and clear reporting.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🧪</div>
+        <h3>Test Design</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Test Plans</span>
+          <span class="skill-tag">Test Cases</span>
+          <span class="skill-tag">Edge Cases</span>
+          <span class="skill-tag">Boundary Testing</span>
+          <span class="skill-tag">Risk Analysis</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🔌</div>
+        <h3>API Testing</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Status Codes</span>
+          <span class="skill-tag">Auth & AuthZ</span>
+          <span class="skill-tag">Swagger</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">📱</div>
+        <h3>Mobile Testing</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">iOS 11+</span>
+          <span class="skill-tag">Android 12+</span>
+          <span class="skill-tag">Cross-device</span>
+          <span class="skill-tag">iOS Simulator</span>
+          <span class="skill-tag">Android Emulator</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🌐</div>
+        <h3>Web Testing</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Chrome</span>
+          <span class="skill-tag">Firefox</span>
+          <span class="skill-tag">Edge</span>
+          <span class="skill-tag">DevTools</span>
+          <span class="skill-tag">Responsive</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">📋</div>
+        <h3>Documentation</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Google Sheets</span>
+          <span class="skill-tag">Bug Reports</span>
+          <span class="skill-tag">Loom</span>
+          <span class="skill-tag">Evidence Repos</span>
+          <span class="skill-tag">Test Summaries</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🤝</div>
+        <h3>Collaboration</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">ClickUp</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">Git/GitHub</span>
+          <span class="skill-tag">Cross-functional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding: clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,5rem); background: var(--white);">
+  <div class="section-inner">
+    <div class="section-tag">How I Work</div>
+    <h2 class="section-title">My QA process</h2>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Requirements Review</div>
+        <div class="step-desc">Deep-dive into PRDs, Swagger docs, and acceptance criteria to understand scope.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Test Planning</div>
+        <div class="step-desc">Define strategy, risks, entry/exit criteria, and a full test case matrix.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Execution</div>
+        <div class="step-desc">Systematic testing across positive, negative, edge, and boundary scenarios.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Bug Documentation</div>
+        <div class="step-desc">Crystal-clear reports with screenshots, videos, and reproduction steps.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">05</div>
+        <div class="step-title">Delivery & Signoff</div>
+        <div class="step-desc">Summary report, recommendations, and validation of developer fixes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="section-inner">
+    <div class="section-tag">Case Studies</div>
+    <h2 class="section-title">Projects that shipped better</h2>
+    <p class="section-sub">Real engagements where systematic testing caught real bugs before real users were impacted.</p>
+
+    <div class="projects-list fade-in">
+
+      <!-- PROJECT 1 -->
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-date">Oct 2025 · HNG Internship</span>
+            <span class="project-badge badge-web">Web</span>
+            <span class="project-badge badge-mobile">Mobile</span>
+          </div>
+          <h3 class="project-title">Telex App — File Sharing & Collaboration</h3>
+          <p class="project-desc">Comprehensive QA for a Slack-like communication platform. Tested 42 features across Web, Desktop, and Mobile. Designed 247 detailed test cases for 6 new features. Discovered a critical data loss bug where messages were disappearing in newly created channels — affecting 1,000+ potential users.</p>
+          <div class="project-metrics">
+            <div class="p-metric"><span class="p-metric-num">247</span><span class="p-metric-label">&nbsp;test cases</span></div>
+            <div class="p-metric"><span class="p-metric-num">42</span><span class="p-metric-label">&nbsp;bugs found</span></div>
+            <div class="p-metric"><span class="p-metric-num">10</span><span class="p-metric-label">&nbsp;critical issues</span></div>
+            <div class="p-metric"><span class="p-metric-num">3</span><span class="p-metric-label">&nbsp;platforms</span></div>
+          </div>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-date">Oct 2025 · HNG Internship</span>
+            <span class="project-badge badge-api">REST API</span>
+          </div>
+          <h3 class="project-title">Delve API — Security & Functional Testing</h3>
+          <p class="project-desc">Full REST API audit across Authentication, Collections, Objects, and Blogs modules using Postman and Swagger. Uncovered 5 critical security vulnerabilities including authentication bypass (login accepting empty credentials) and session management gaps — before any frontend integration.</p>
+          <div class="project-metrics">
+            <div class="p-metric"><span class="p-metric-num">80</span><span class="p-metric-label">&nbsp;test cases</span></div>
+            <div class="p-metric"><span class="p-metric-num">35</span><span class="p-metric-label">&nbsp;failures found</span></div>
+            <div class="p-metric"><span class="p-metric-num">5</span><span class="p-metric-label">&nbsp;security issues</span></div>
+            <div class="p-metric"><span class="p-metric-num">100%</span><span class="p-metric-label">&nbsp;endpoint coverage</span></div>
+          </div>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-date">Nov 2025 · HNG Internship</span>
+            <span class="project-badge badge-api">REST API</span>
+            <span class="project-badge badge-mobile">Mobile</span>
+            <span class="project-badge badge-collab">Cross-functional</span>
+          </div>
+          <h3 class="project-title">Telex Huddle & Messaging — End-to-End QA</h3>
+          <p class="project-desc">Full QA lifecycle for Telex's audio/video Huddle feature and advanced messaging (saved messages, cross-device sync, message navigation). Validated 8+ PM-created ClickUp tickets, tested across iOS and Android, and executed comprehensive Postman API testing — all within a tight delivery deadline.</p>
+          <div class="project-metrics">
+            <div class="p-metric"><span class="p-metric-num">20+</span><span class="p-metric-label">&nbsp;page test plan</span></div>
+            <div class="p-metric"><span class="p-metric-num">8+</span><span class="p-metric-label">&nbsp;tickets validated</span></div>
+            <div class="p-metric"><span class="p-metric-num">5</span><span class="p-metric-label">&nbsp;QA activities</span></div>
+            <div class="p-metric"><span class="p-metric-num">2</span><span class="p-metric-label">&nbsp;platforms</span></div>
+          </div>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+    </div>
+
+    <!-- TOOLS -->
+    <p class="stats-label" style="margin-top:2.5rem;">Tools used across projects</p>
+    <div class="tools-row">
+      <div class="tool-pill">Postman</div>
+      <div class="tool-pill">Chrome DevTools</div>
+      <div class="tool-pill">iOS Simulator</div>
+      <div class="tool-pill">Android Emulator</div>
+      <div class="tool-pill">ClickUp</div>
+      <div class="tool-pill">Jira / Azure DevOps</div>
+      <div class="tool-pill">Google Sheets</div>
+      <div class="tool-pill">Loom</div>
+      <div class="tool-pill">Git & GitHub</div>
+      <div class="tool-pill">Swagger</div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FINDINGS -->
+<section class="findings-section" id="results">
+  <div class="section-inner">
+    <div class="section-tag">Impact</div>
+    <h2 class="section-title">Numbers that tell the story</h2>
+    <p class="section-sub">Every number below represents a bug that didn't make it to production, a user frustration prevented, and a reputation protected.</p>
+
+    <div class="findings-grid">
+      <div class="finding-box critical">
+        <div class="finding-label">Critical Bugs</div>
+        <div class="finding-num">10</div>
+        <div class="finding-desc">Production-breaking issues caught before release, including data loss & UI failures</div>
+      </div>
+      <div class="finding-box major">
+        <div class="finding-label">Major Bugs</div>
+        <div class="finding-num">27</div>
+        <div class="finding-desc">Significant feature defects affecting core user flows across all platforms</div>
+      </div>
+      <div class="finding-box security">
+        <div class="finding-label">Security Vulnerabilities</div>
+        <div class="finding-num">5</div>
+        <div class="finding-desc">Critical auth & session issues preventing potentially exploitable production flaws</div>
+      </div>
+      <div class="finding-box covered">
+        <div class="finding-label">Endpoints Covered</div>
+        <div class="finding-num">100%</div>
+        <div class="finding-desc">Every documented API endpoint tested against PRD specifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-inner">
+    <div class="section-tag">Social Proof</div>
+    <h2 class="section-title">What collaborators say</h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">What impressed me most was his attention to detail when validating tickets on ClickUp. He didn't just check boxes — he provided thoughtful QA feedback that helped refine our requirements and acceptance criteria. Despite a tight timeline, he delivered comprehensive API testing, thorough mobile testing, and detailed bug reports with clear evidence.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">FT</div>
+          <div>
+            <div class="author-name">Fifi Toks</div>
+            <div class="author-role">Product Manager · Telex (HNG)</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">What stood out was his methodical approach. When he discovered that critical data loss bug, his immediate instinct was to test it across all platforms to confirm scope before reporting. That's the kind of thoroughness that separates good QA from great QA. Beyond technical skills, he was always generous with knowledge sharing. Professional, detail-oriented, and collaborative.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">TB</div>
+          <div>
+            <div class="author-name">Tosin Bamidele</div>
+            <div class="author-role">QA Engineer · HNG Cohort (Telex)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-inner">
+    <div class="section-tag">Services</div>
+    <h2 class="section-title">What I can test for you</h2>
+    <p class="section-sub">End-to-end quality assurance for web, mobile, and API products — delivered with clear documentation and fast turnaround.</p>
+
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">🌐</div>
+        <h3>Web Application Testing</h3>
+        <p>Cross-browser validation ensuring your app works everywhere users expect it to.</p>
+        <ul class="service-list">
+          <li>Chrome, Firefox, Edge</li>
+          <li>Responsive design</li>
+          <li>Progressive web apps</li>
+        </ul>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">📱</div>
+        <h3>Mobile App Testing</h3>
+        <p>Native and hybrid app testing across iOS and Android devices and emulators.</p>
+        <ul class="service-list">
+          <li>iOS 11+ & Android 12+</li>
+          <li>Cross-device testing</li>
+          <li>App store readiness</li>
+        </ul>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🔌</div>
+        <h3>REST API Testing</h3>
+        <p>Deep endpoint validation including security, auth, and error handling before frontend integration.</p>
+        <ul class="service-list">
+          <li>Postman collections</li>
+          <li>Security testing</li>
+          <li>Full error coverage</li>
+        </ul>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🖥</div>
+        <h3>Desktop Application Testing</h3>
+        <p>Windows application testing with cross-platform consistency validation.</p>
+        <ul class="service-list">
+          <li>Windows 10/11</li>
+          <li>UI/UX validation</li>
+          <li>Cross-platform parity</li>
+        </ul>
+      </div>
+    </div>
+
+  
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Contact</div>
+    <h2 class="section-title">Let's make your product bulletproof</h2>
+    <p class="section-sub">Got a product that needs testing? I respond within 24 hours and am available for remote work globally.</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item" style="margin-bottom:1.5rem;">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:Kadirigodsent43@gmail.com">Kadirigodsent43@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item" style="margin-bottom:1.5rem;">
+          <div class="contact-icon">in</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value"><a href="https://www.linkedin.com/in/kadirigodsent0534" target="_blank">linkedin.com/in/kadirigodsent0534</a></div>
+          </div>
+        </div>
+        <div class="contact-item" style="margin-bottom:1.5rem;">
+          <div class="contact-icon">&lt;/&gt;</div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value"><a href="https://github.com/kadirigodsent43-cmyk" target="_blank">github.com/kadirigodsent43-cmyk</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value" style="color:rgba(255,255,255,0.7);">08153486971 · 08168354398</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-item" style="margin-bottom:1.5rem;">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value" style="color:rgba(255,255,255,0.7);">Lagos, Nigeria · Available remotely worldwide</div>
+          </div>
+        </div>
+        <div class="contact-item" style="margin-bottom:1.5rem;">
+          <div class="contact-icon">⏱</div>
+          <div>
+            <div class="contact-label">Response Time</div>
+            <div class="contact-value" style="color:rgba(255,255,255,0.7);">Within 24 hours</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📅</div>
+          <div>
+            <div class="contact-label">Typical Delivery</div>
+            <div class="contact-value" style="color:rgba(255,255,255,0.7);">1–2 weeks depending on scope</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Kadiri Godsent · QA Engineer</p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/kadirigodsent0534" target="_blank">LinkedIn</a>
+    <a href="https://github.com/kadirigodsent43-cmyk" target="_blank">GitHub</a>
+    <a href="mailto:Kadirigodsent43@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
